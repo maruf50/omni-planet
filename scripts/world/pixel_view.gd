@@ -1,6 +1,6 @@
 class_name PixelView
 extends CanvasLayer
-## Pixel-art and miniature-blur effect over the 3D view. The interface is drawn on top, so it stays sharp.
+## Pixel-art, outline and miniature-blur effects over the 3D view. The interface is drawn on top, so it stays sharp.
 
 ## How many art pixels fit from top to bottom. Lower is chunkier.
 @export_range(90, 720, 10) var rows := 240
@@ -8,6 +8,8 @@ extends CanvasLayer
 @export_range(0.0, 4.0, 0.1) var blur := 2.5
 ## Half-height of the sharp band in the middle; 0.5 is the whole screen.
 @export_range(0.0, 0.5, 0.01) var focus := 0.2
+## How dark the soft outlines are. 0 turns them off.
+@export_range(0.0, 1.0, 0.05) var outline := 0.85
 
 ## Colours the whole view, for time of day.
 var tint := Color.WHITE
@@ -15,6 +17,7 @@ var tint := Color.WHITE
 var keep_glow := 0.0
 
 @onready var _material: ShaderMaterial = $Screen.material
+@onready var _outlines: MeshInstance3D = $Outlines
 
 
 func _process(_delta: float) -> void:
@@ -23,6 +26,9 @@ func _process(_delta: float) -> void:
 	_material.set_shader_parameter(&"focus", focus)
 	_material.set_shader_parameter(&"tint", tint)
 	_material.set_shader_parameter(&"keep_glow", keep_glow)
+	_outlines.visible = outline > 0.0
+	_outlines.material_override.set_shader_parameter(&"cell", float(cell_size()))
+	_outlines.material_override.set_shader_parameter(&"strength", outline)
 	VisualTools.fade_dot_size = cell_size()
 
 

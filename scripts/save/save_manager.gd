@@ -2,7 +2,7 @@ class_name SaveManager
 extends Node
 ## Writes and reads the save file. Raise VERSION and extend _migrate() when the format changes.
 
-const VERSION := 3
+const VERSION := 4
 
 @export var player: Player
 @export var placer: BuildingPlacer
@@ -10,6 +10,7 @@ const VERSION := 3
 @export var farm: Farm
 @export var creatures: NightCreatures
 @export var interiors: Interiors
+@export var boat: Boat
 
 var save_path := "user://save.json"
 
@@ -29,6 +30,7 @@ func save_game() -> bool:
 		"resources": resources,
 		"buildings": buildings,
 		"farm": farm.to_save(),
+		"boat": boat.to_save(player.boat == boat),
 		"indoors": {"building": interiors.building.uid, "outside": [interiors.outside.x, interiors.outside.y, interiors.outside.z]} if interiors.is_inside() else null,
 	}
 
@@ -78,6 +80,11 @@ func _is_valid(data: Variant) -> bool:
 		if not (entry is Dictionary and entry.get("cell") is Array and entry.cell.size() == 2 and entry.get("crop") is String
 				and entry.cell.all(func(n: Variant) -> bool: return n is float) and entry.get("planted_at") is float):
 			return false
+	# Null means it's still at its mooring.
+	var saved_boat: Variant = data.get("boat")
+	if saved_boat != null and not (saved_boat is Dictionary and _is_vector(saved_boat.get("position"))
+			and saved_boat.get("rotation") is float and saved_boat.get("sailing") is bool):
+		return false
 	var indoors: Variant = data.get("indoors")
 	if indoors != null and not (indoors is Dictionary and indoors.get("building") is String and _is_vector(indoors.get("outside"))):
 		return false
@@ -115,6 +122,10 @@ func _migrate(data: Variant) -> Variant:
 			for building: Variant in data.buildings:
 				if building is Dictionary:
 					building.storage = []
+	if data.version == 3.0:
+		# Version 4 added the sea and the boat.
+		data.version = 4.0
+		data.boat = null
 	return data
 
 
@@ -126,6 +137,11 @@ func _apply(data: Dictionary) -> void:
 	interiors.close()
 	player.from_save(data.player)
 	farm.from_save(data.farm)
+	boat.return_to_mooring()
+	if data.boat != null:
+		boat.place(Vector3(data.boat.position[0], data.boat.position[1], data.boat.position[2]), data.boat.rotation)
+		if data.boat.sailing:
+			player.ride(boat)
 	for node: ResourceNode in get_tree().get_nodes_in_group(&"resource_nodes"):
 		var saved: Dictionary = data.resources.get(String(node.save_id), {"hits": node.hits, "depleted_at": 0.0})
 		node.set_hits_left(int(saved.hits))

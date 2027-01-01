@@ -29,9 +29,11 @@ var move_direction := Vector3.ZERO
 var frozen := false:
 	set(value):
 		frozen = value
-		_update_interactor()
+		update_interactor()
 ## Sitting or lying down.
 var is_resting := false
+## The boat being sailed, or null.
+var boat: Boat
 
 var _exhausted := false
 ## Where to stand after resting.
@@ -50,6 +52,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if boat and (event.is_action_pressed("interact") or event.is_action_pressed("auto_interact")):
+		go_ashore()
+		get_viewport().set_input_as_handled()
+		return
 	if is_resting and not frozen and (event.is_action_pressed("interact") or event.is_action_pressed("auto_interact") or event.is_action_pressed("cancel")):
 		stand_up()
 		get_viewport().set_input_as_handled()
@@ -68,6 +74,11 @@ func _physics_process(delta: float) -> void:
 	move_direction = direction
 	if not direction:
 		_keys_released = true
+	if boat:
+		boat.steer(direction, delta)
+		global_position = boat.seat.global_position
+		visual.rotation.y = boat.rotation.y
+		return
 	if is_resting:
 		if direction and _keys_released and not frozen:
 			stand_up()
@@ -109,16 +120,41 @@ func rest(at: Transform3D, pose: StringName) -> void:
 	position = at.origin
 	visual.rotation.y = at.basis.get_euler().y
 	visual.pose(pose)
-	_update_interactor()
+	update_interactor()
 
 
+## Gets into a boat.
+func ride(new_boat: Boat) -> void:
+	stand_up()
+	boat = new_boat
+	velocity = Vector3.ZERO
+	visual.pose(&"sit")
+	update_interactor()
+
+
+## Steps off the boat, if there's land close by.
+func go_ashore() -> void:
+	var landing: Variant = boat.find_landing()
+	if landing == null:
+		EventBus.notice.emit("Sail closer to the shore first.")
+		return
+	var away: Vector3 = landing - boat.position
+	place(landing + Vector3.UP * 0.05, atan2(-away.x, -away.z))
+
+
+## Ends sitting, lying down or sailing.
 func stand_up() -> void:
+	if boat:
+		boat.speed = 0.0
+		boat = null
+		visual.pose(&"")
+		update_interactor()
 	if not is_resting:
 		return
 	is_resting = false
 	position = _stand_at
 	visual.pose(&"")
-	_update_interactor()
+	update_interactor()
 
 
 ## Stops someone who keeps walking after going through a door from going straight back.
@@ -126,8 +162,8 @@ func can_walk_through_doors() -> bool:
 	return _keys_released and not frozen and not is_resting
 
 
-func _update_interactor() -> void:
-	interactor.enabled = not frozen and not is_resting
+func update_interactor() -> void:
+	interactor.enabled = not frozen and not is_resting and boat == null
 
 
 ## The item in the selected hotbar slot, or null.
@@ -196,6 +232,7 @@ func _on_selection_changed() -> void:
 
 
 func _on_fainted() -> void:
+	stand_up()
 	position = home
 	velocity = Vector3.ZERO
 	vitals.health = Vitals.MAX * 0.5

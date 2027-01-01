@@ -33,5 +33,7 @@ void sky() {
 		float star = step(0.975, hash(floor(grid))) * step(length(fract(grid) - 0.5), 0.16);
 		color = mix(color, vec3(1.0, 0.98, 0.85), star * night * (1.0 - cloud));
 	}
-	COLOR = up < 0.0 ? mix(ground_color, ground_color * vec3(0.5, 0.6, 0.7), night) : color;
+	// Blend at the horizon, so the far edge of the sea doesn't show a line.
+	vec3 ground = mix(horizon_color, ground_color, smoothstep(0.02, 0.1, -up));
+	COLOR = up < 0.0 ? mix(ground, ground * vec3(0.3, 0.36, 0.55), night) : color;
 }

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"coconut"
+display_name = "Coconut"
+description = "Sweet, filling, and a fair climb up."
+category = 1
+base_value = 3
+hunger_restored = 30.0
+placeholder_color = Color(0.4784, 0.3216, 0.251, 1)

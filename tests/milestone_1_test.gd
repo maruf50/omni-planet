@@ -47,10 +47,10 @@ func test_movement() -> void:
 	await teleport(Vector3(35, 0, 0))
 	Input.action_press("move_right")
 	Input.action_press("move_down")
-	await wait(1.0)
+	await wait(2.2)
 	Input.action_release("move_right")
 	Input.action_release("move_down")
-	check(player.position.x < 36.6 and player.is_on_floor(), "the world edge stops the player")
+	check(player.position.x < 43.0 and player.is_on_floor(), "the sea stops the player")
 	await teleport(Vector3(20, 3, -15))
 	check(absf(player.position.y - world.get_node("Terrain").height_at(20, -15)) < 0.1, "the player stands on hills")
 

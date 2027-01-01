@@ -65,6 +65,8 @@ func check_cell(cell: Vector2i) -> String:
 	var centre := centre_of(cell)
 	if not terrain.is_playable(centre):
 		return "Outside the area you can farm."
+	if terrain.sand_at(centre.x, centre.z) > 0.3:
+		return "Nothing grows in sand."
 	if _plots.has(cell):
 		return "Already tilled."
 	var offset := centre - player.global_position

@@ -3,7 +3,7 @@ extends "res://tests/playthrough.gd"
 
 
 func get_parts() -> Dictionary:
-	return {"auto": test_auto, "first_person": test_first_person, "motion": test_motion}
+	return {"auto": test_auto, "first_person": test_first_person, "motion": test_motion, "outlines": test_outlines}
 
 
 func look(pixels: Vector2) -> void:
@@ -202,3 +202,59 @@ func test_motion() -> void:
 	check(hitting.high > 1.04, "winding up stretches them (%.2f)" % hitting.high)
 	await wait(0.8)
 	check(visual.scale.is_equal_approx(Vector3.ONE), "they return to normal size")
+
+
+## Average brightness around the tree trunk and rocks, away from the interface.
+func brightness() -> float:
+	await wait(0.1)
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	var total := 0.0
+	var counted := 0
+	for y in range(image.get_height() / 6, image.get_height() * 3 / 4, 3):
+		for x in range(image.get_width() / 4, image.get_width(), 3):
+			total += image.get_pixel(x, y).get_luminance()
+			counted += 1
+	return total / counted
+
+
+func test_outlines() -> void:
+	var view: PixelView = world.get_node("PixelView")
+	var house := placer.spawn(GameData.buildings[&"house"], Vector3(3.9, 0, 3.3), 0.0, "outlined")
+	await teleport(Vector3(3.5, 0, 6.3))
+	await move_mouse(Vector2(1000, 500))
+	get_tree().paused = true
+	var strength := view.outline
+	process_mode = PROCESS_MODE_ALWAYS
+	world.process_mode = PROCESS_MODE_PAUSABLE
+	view.process_mode = PROCESS_MODE_ALWAYS
+	view.outline = 0.0
+	var plain := await brightness()
+	await shot("o_1_off")
+	view.outline = strength
+	var outlined := await brightness()
+	await shot("o_2_on")
+	check(outlined < plain - 0.001 and outlined > plain - 0.05, "outlines show, but gently (%.4f to %.4f)" % [plain, outlined])
+	get_tree().paused = false
+	await teleport(Vector3(2.3, 0, 1.4))
+	await wait(0.5)
+	await shot("o_3_see_through")
+	await teleport(Vector3(-0.5, 0, 6.5))
+	await key("toggle_view")
+	world.get_node("FirstPerson").face(-0.9)
+	await wait(0.4)
+	await shot("o_4_first_person")
+	check(Engine.get_frames_per_second() > 50.0, "it still runs smoothly (%d FPS)" % Engine.get_frames_per_second())
+	await key("toggle_view")
+	var interiors: Interiors = world.get_node("Interiors")
+	interiors.open(house, player.position)
+	player.place(interiors.current.entrance.global_position, 0.0)
+	world.get_node("CameraRig").snap_to_target()
+	await wait(0.4)
+	await shot("o_5_indoors")
+	interiors.close()
+	player.place(Vector3(0.5, 0, 3.5), 0.0)
+	world.get_node("CameraRig").snap_to_target()
+	WorldClock.set_time(22.0)
+	await wait(0.4)
+	await shot("o_6_night")

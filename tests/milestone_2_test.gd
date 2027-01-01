@@ -70,10 +70,13 @@ func test_needs() -> void:
 	await key("toggle_craft_menu")
 	var tree: ResourceNode = world.get_node("Resources/Tree01")
 	await teleport(tree.global_position + Vector3(1, 0, 1))
+	var regen := player.vitals.stamina_regen
+	player.vitals.stamina_regen = 0.0
 	player.vitals.stamina = 0.0
 	await point_at(tree.global_position + Vector3.UP * 0.5)
 	await click()
 	check(tree.hits_left == 3, "too tired to chop")
+	player.vitals.stamina_regen = regen
 	# Fainting.
 	player.hurt(500.0, player.global_position + Vector3.RIGHT)
 	await wait(0.2)
@@ -204,17 +207,34 @@ func test_night() -> void:
 	check(player.vitals.health > 70.0, "a salve heals")
 
 
-## Counts the bright yellow dots on screen, away from the interface.
+## How many pixels away from the interface are brighter because of the fireflies.
+## Swaying plants add a few of their own.
 func glowing_pixels() -> int:
-	await RenderingServer.frame_post_draw
-	var image := get_viewport().get_texture().get_image()
+	get_tree().paused = true
+	process_mode = PROCESS_MODE_ALWAYS
+	world.process_mode = PROCESS_MODE_PAUSABLE
+	var lit := await picture()
+	set_fireflies(false)
+	var unlit := await picture()
+	set_fireflies(true)
+	get_tree().paused = false
 	var found := 0
-	for y in range(image.get_height() / 6, image.get_height() * 3 / 4, 2):
-		for x in range(image.get_width() / 4, image.get_width(), 2):
-			var color := image.get_pixel(x, y)
-			if color.r > 0.85 and color.g > 0.85 and color.b < 0.75:
+	for y in range(lit.get_height() / 6, lit.get_height() * 3 / 4, 2):
+		for x in range(lit.get_width() / 4, lit.get_width(), 2):
+			if lit.get_pixel(x, y).get_luminance() > unlit.get_pixel(x, y).get_luminance() + 0.15:
 				found += 1
 	return found
+
+
+func picture() -> Image:
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	return get_viewport().get_texture().get_image()
+
+
+func set_fireflies(shown: bool) -> void:
+	for meadow in get_tree().get_nodes_in_group(&"meadows"):
+		meadow.get_node("Fireflies").visible = shown
 
 
 func test_fireflies() -> void:
@@ -226,7 +246,7 @@ func test_fireflies() -> void:
 	WorldClock.set_time(22.0)
 	await wait(0.3)
 	var at_night := await glowing_pixels()
-	check(at_night > by_day + 20, "fireflies glow at night (%d, by day %d)" % [at_night, by_day])
+	check(at_night > 200 and at_night > by_day * 5, "fireflies glow at night (%d, by day %d)" % [at_night, by_day])
 	await shot("f_1_night")
 	await wait(1.5)
 	await shot("f_2_night")
@@ -237,7 +257,8 @@ func test_fireflies() -> void:
 	await key("toggle_view")
 	WorldClock.set_time(32.0)
 	await wait(0.3)
-	check(await glowing_pixels() <= by_day + 5, "they're gone in the morning")
+	var in_morning := await glowing_pixels()
+	check(at_night > in_morning * 5, "they're gone in the morning (%d)" % in_morning)
 	await shot("f_4_morning")
 
 

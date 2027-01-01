@@ -28,6 +28,7 @@ A cosy isometric sandbox, built with Godot 4.7. The full design is in
 
 - **Pixel size, blur and sharp area:** open `scenes/world/world.tscn`, select `PixelView` and change
   `rows`, `blur` and `focus`.
+- **Outlines:** `outline` on `PixelView` is how dark they are (0 is off). Colour and softness are in `materials/outline.tres`.
 - **Character movement:** `sway` (rocking while walking) and `squash` (on hits) are on the root of `assets/characters/player_model.tscn`.
 - **First person:** `FirstPerson` has eye height and mouse sensitivity.
 - **Camera angle:** move or rotate `CameraRig/Camera3D`.
@@ -79,6 +80,15 @@ own version of that script with the same `walk()`, `swing()` and `is_swinging()`
 - **Bookshelf:** reads the books in `data/books/`. **Chest:** 24 slots, separate for each house.
 - Near walls and the ceiling are in the `cutaway` group: hidden from above, shown in first person.
 
+## The sea and the island
+
+- The coast is along the **east** side: walk right from the start. Sand can't be farmed.
+- **Boat:** click it from the beach to set sail, steer with WASD, and click near land to step ashore.
+  If you faint, it goes back to its mooring. Speed and turning are on `World/Boat`.
+- **Island:** coconut palms (food, regrow after two days), a small forest, and crabs that run from you.
+- Coast, sea level and the island's place and size are on `World/Terrain`, under **Sea**. Things standing on
+  the island are placed by hand, so move them if you move it. Water colours are in `materials/water.tres`.
+
 ## Adding content
 
 - **Book:** add a `BookData` resource to `data/books/`.
@@ -102,4 +112,5 @@ godot --path . res://tests/milestone_1_test.tscn
 godot --path . res://tests/milestone_2_test.tscn
 godot --path . res://tests/controls_test.tscn
 godot --path . res://tests/home_test.tscn
+godot --path . res://tests/sea_test.tscn
 ```

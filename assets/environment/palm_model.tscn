@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/palm_trunk.tres" id="1"]
+[ext_resource type="Material" path="res://materials/palm_leaf.tres" id="2"]
+[ext_resource type="Material" path="res://materials/coconut.tres" id="3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.13
+bottom_radius = 0.18
+height = 0.6100000000000001
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+top_radius = 0.122
+bottom_radius = 0.16999999999999998
+height = 0.6100000000000001
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0.114
+bottom_radius = 0.16
+height = 0.6100000000000001
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+top_radius = 0.10600000000000001
+bottom_radius = 0.15
+height = 0.6100000000000001
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+top_radius = 0.098
+bottom_radius = 0.13999999999999999
+height = 0.6100000000000001
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+top_radius = 0.09
+bottom_radius = 0.13
+height = 0.6100000000000001
+radial_segments = 7
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.3, 0.05, 0.75)
+
+[sub_resource type="PrismMesh" id="PrismMesh_8"]
+size = Vector3(0.34, 0.8, 0.05)
+
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+radius = 0.13
+height = 0.26
+radial_segments = 8
+rings = 5
+
+[node name="PalmModel" type="Node3D"]
+
+[node name="Trunk1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.275, 0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Trunk2" type="MeshInstance3D" parent="."]
+position = Vector3(0.019183, 0.82433, 0)
+rotation = Vector3(0, 0, -0.069813)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("1")
+
+[node name="Trunk3" type="MeshInstance3D" parent="."]
+position = Vector3(0.076639, 1.371, 0)
+rotation = Vector3(0, 0, -0.13963)
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("1")
+
+[node name="Trunk4" type="MeshInstance3D" parent="."]
+position = Vector3(0.17209, 1.9123, 0)
+rotation = Vector3(0, 0, -0.20944)
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("1")
+
+[node name="Trunk5" type="MeshInstance3D" parent="."]
+position = Vector3(0.30506, 2.4456, 0)
+rotation = Vector3(0, 0, -0.27925)
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("1")
+
+[node name="Trunk6" type="MeshInstance3D" parent="."]
+position = Vector3(0.47492, 2.9684, 0)
+rotation = Vector3(0, 0, -0.34907)
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("1")
+
+[node name="Crown" type="Node3D" parent="."]
+position = Vector3(0.56897, 3.2268, 0)
+
+[node name="Leaf1" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 0, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf1"]
+position = Vector3(0, 0.089198, -0.37295)
+rotation = Vector3(0.10472, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf1"]
+position = Vector3(0, -0.083571, -1.0851)
+rotation = Vector3(-2.1293, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf2" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 0.92502, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf2"]
+position = Vector3(0, -0.027967, -0.36681)
+rotation = Vector3(-0.20944, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf2"]
+position = Vector3(0, -0.41235, -0.99073)
+rotation = Vector3(-2.4435, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf3" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf3"]
+position = Vector3(0, 0.089198, -0.37295)
+rotation = Vector3(0.10472, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf3"]
+position = Vector3(0, -0.083571, -1.0851)
+rotation = Vector3(-2.1293, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf4" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 2.4958, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf4"]
+position = Vector3(0, -0.027967, -0.36681)
+rotation = Vector3(-0.20944, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf4"]
+position = Vector3(0, -0.41235, -0.99073)
+rotation = Vector3(-2.4435, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf5" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf5"]
+position = Vector3(0, 0.089198, -0.37295)
+rotation = Vector3(0.10472, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf5"]
+position = Vector3(0, -0.083571, -1.0851)
+rotation = Vector3(-2.1293, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf6" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 4.0666, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf6"]
+position = Vector3(0, -0.027967, -0.36681)
+rotation = Vector3(-0.20944, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf6"]
+position = Vector3(0, -0.41235, -0.99073)
+rotation = Vector3(-2.4435, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf7" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 4.7124, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf7"]
+position = Vector3(0, 0.089198, -0.37295)
+rotation = Vector3(0.10472, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf7"]
+position = Vector3(0, -0.083571, -1.0851)
+rotation = Vector3(-2.1293, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Leaf8" type="Node3D" parent="Crown"]
+rotation = Vector3(0, 5.6374, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="Crown/Leaf8"]
+position = Vector3(0, -0.027967, -0.36681)
+rotation = Vector3(-0.20944, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")
+
+[node name="Outer" type="MeshInstance3D" parent="Crown/Leaf8"]
+position = Vector3(0, -0.41235, -0.99073)
+rotation = Vector3(-2.4435, 0, 0)
+mesh = SubResource("PrismMesh_8")
+material_override = ExtResource("2")
+
+[node name="Coconut1" type="MeshInstance3D" parent="Crown"]
+position = Vector3(0.17, -0.13, 0.06)
+mesh = SubResource("SphereMesh_9")
+material_override = ExtResource("3")
+
+[node name="Coconut2" type="MeshInstance3D" parent="Crown"]
+position = Vector3(-0.1, -0.13, 0.16)
+mesh = SubResource("SphereMesh_9")
+material_override = ExtResource("3")
+
+[node name="Coconut3" type="MeshInstance3D" parent="Crown"]
+position = Vector3(-0.06, -0.13, -0.17)
+mesh = SubResource("SphereMesh_9")
+material_override = ExtResource("3")

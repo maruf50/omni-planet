@@ -24,6 +24,7 @@ var _panel_source: Interactable
 
 
 func setup(player: Player, placer: BuildingPlacer, farm: Farm, first_person: FirstPerson, interiors: Interiors) -> void:
+	interiors.screen_fade = %ScreenFade
 	_placer = placer
 	_player = player
 	_farm = farm
@@ -55,6 +56,8 @@ func _process(_delta: float) -> void:
 	var text := ""
 	if _player.frozen:
 		pass
+	elif _player.boat:
+		text = "Click to step ashore" if _player.boat.find_landing() != null else "WASD: sail"
 	elif _player.is_resting:
 		text = "Walk or click to stand up"
 	elif _placer.is_active():
@@ -87,6 +90,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("toggle_build_menu"):
 		if _interiors.is_inside():
 			EventBus.notice.emit("You can only build outside.")
+			return
+		if _player.boat:
+			EventBus.notice.emit("Go ashore to build.")
 			return
 		_placer.cancel()
 		_craft_menu.hide()
@@ -164,4 +170,5 @@ func _on_item_collected(item: ItemData, amount: int, at: Vector3) -> void:
 
 func _on_building_chosen(data: BuildingData) -> void:
 	_build_menu.hide()
-	_placer.start(data)
+	if not _player.boat:
+		_placer.start(data)

@@ -3,8 +3,12 @@
 [ext_resource type="Script" path="res://scripts/world/pixel_view.gd" id="1"]
 [ext_resource type="Shader" path="res://shaders/pixel_view.gdshader" id="2"]
 
+[ext_resource type="Material" path="res://materials/outline.tres" id="outline"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
 shader = ExtResource("2")
+
+[sub_resource type="QuadMesh" id="OutlineQuad"]
 
 [node name="PixelView" type="CanvasLayer"]
 layer = 0
@@ -18,3 +22,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Outlines" type="MeshInstance3D" parent="."]
+material_override = ExtResource("outline")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("OutlineQuad")

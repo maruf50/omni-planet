@@ -15,8 +15,10 @@ const WAKE_HOUR := 7.0
 @export var first_person: FirstPerson
 @export var day_cycle: DayCycle
 @export var world_environment: WorldEnvironment
-@export var screen_fade: ScreenFade
 @export var zoom := 7.5
+
+## Set by the interface.
+var screen_fade: ScreenFade
 
 var current: Interior
 var building: Building

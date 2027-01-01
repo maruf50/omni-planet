@@ -14,6 +14,8 @@ extends Interactable
 @export var bonus_amount := 0
 ## Game hours until it grows back. 0 means never.
 @export var regrow_hours := 0.0
+## For things that stay standing once picked, such as a coconut palm.
+@export var solid_when_empty := false
 
 var hits_left: int
 ## Game time when it ran out.
@@ -75,12 +77,20 @@ func set_hits_left(value: int) -> void:
 	var available := hits_left > 0
 	visual.visible = available
 	_depleted_visual.visible = not available
-	_collision.set_deferred(&"disabled", not available)
-	pick_area.set_deferred(&"collision_layer", Layers.INTERACTABLE | Layers.OCCLUDER if available else 0)
+	_collision.set_deferred(&"disabled", not (available or solid_when_empty))
+	var layer := Layers.INTERACTABLE | Layers.OCCLUDER if available else (Layers.OCCLUDER if solid_when_empty else 0)
+	pick_area.set_deferred(&"collision_layer", layer)
+
+
+func set_fade(amount: float) -> void:
+	VisualTools.set_fade(self, amount)
 
 
 func _try_regrow() -> void:
 	if hits_left > 0 or WorldClock.hours - depleted_at < regrow_hours:
+		return
+	if solid_when_empty:
+		set_hits_left(hits)
 		return
 	# Not through the floor of a building.
 	var query := PhysicsPointQueryParameters3D.new()

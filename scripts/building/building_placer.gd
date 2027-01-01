@@ -78,7 +78,7 @@ func cancel() -> void:
 	data = null
 	_ghost.queue_free()
 	_ghost = null
-	player.interactor.enabled = true
+	player.update_interactor()
 	placement_ended.emit()
 
 
@@ -149,7 +149,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _find_building_under_mouse() -> Building:
-	if player.interactor.target or player.interactor.is_over_ui():
+	if not player.interactor.enabled or player.interactor.target or player.interactor.is_over_ui():
 		return null
 	var hit := MouseRay.cast(get_viewport().get_camera_3d(), player.interactor.aim_position(), Layers.OCCLUDER, true)
 	if not hit:

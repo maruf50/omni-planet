@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/starfish.tres" id="1"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_1"]
+size = Vector3(0.08, 0.16, 0.03)
+
+[node name="StarfishModel" type="Node3D"]
+
+[node name="Arm1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, -0.08)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("PrismMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Arm2" type="MeshInstance3D" parent="."]
+position = Vector3(0.076085, 0.02, -0.024721)
+rotation = Vector3(-1.5708, -1.2566, 0)
+mesh = SubResource("PrismMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Arm3" type="MeshInstance3D" parent="."]
+position = Vector3(0.047023, 0.02, 0.064721)
+rotation = Vector3(-1.5708, -2.5133, 0)
+mesh = SubResource("PrismMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Arm4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.047023, 0.02, 0.064721)
+rotation = Vector3(-1.5708, -3.7699, 0)
+mesh = SubResource("PrismMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Arm5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.076085, 0.02, -0.024721)
+rotation = Vector3(-1.5708, -5.0265, 0)
+mesh = SubResource("PrismMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
