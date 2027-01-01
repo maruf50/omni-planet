@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/soil.tres" id="1"]
+[ext_resource type="Material" path="res://materials/soil_ridge.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.96, 0.1, 0.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.16, 0.06, 0.9)
+
+[node name="SoilModel" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Ridge1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, 0.09, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Ridge2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.09, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Ridge3" type="MeshInstance3D" parent="."]
+position = Vector3(0.3, 0.09, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Plants" type="Node3D" parent="."]
+position = Vector3(0, 0.1, 0)

@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/carrot.tres" id="1"]
+[ext_resource type="Material" path="res://materials/crop_leaf.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.13
+bottom_radius = 0.1
+height = 0.2
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+top_radius = 0.012
+bottom_radius = 0.05
+height = 0.42
+radial_segments = 5
+rings = 1
+
+[node name="CarrotRipe" type="Node3D"]
+
+[node name="Root" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Leaf1" type="Node3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf1"]
+position = Vector3(0, 0.18187, 0.105)
+rotation = Vector3(0.5236, 0, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+
+[node name="Leaf2" type="Node3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0, 1.0472, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf2"]
+position = Vector3(0, 0.18187, 0.105)
+rotation = Vector3(0.5236, 0, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+
+[node name="Leaf3" type="Node3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0, 2.0944, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf3"]
+position = Vector3(0, 0.18187, 0.105)
+rotation = Vector3(0.5236, 0, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+
+[node name="Leaf4" type="Node3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf4"]
+position = Vector3(0, 0.18187, 0.105)
+rotation = Vector3(0.5236, 0, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+
+[node name="Leaf5" type="Node3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0, 4.1888, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf5"]
+position = Vector3(0, 0.18187, 0.105)
+rotation = Vector3(0.5236, 0, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+
+[node name="Leaf6" type="Node3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0, 5.236, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf6"]
+position = Vector3(0, 0.18187, 0.105)
+rotation = Vector3(0.5236, 0, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stone"
+display_name = "Stone"
+description = "Rough stone for foundations."
+stack_limit = 50
+base_value = 3
+placeholder_color = Color(0.6471, 0.6471, 0.6824, 1)

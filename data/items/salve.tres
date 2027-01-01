@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"salve"
+display_name = "Salve"
+description = "Heals cuts and bruises."
+category = 5
+base_value = 12
+health_restored = 45.0
+placeholder_color = Color(0.7686, 0.8863, 0.9686, 1)

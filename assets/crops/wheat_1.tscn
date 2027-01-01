@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/crop_leaf.tres" id="1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.015
+bottom_radius = 0.03
+height = 0.16
+radial_segments = 5
+rings = 1
+
+[node name="WheatSprout" type="Node3D"]
+
+[node name="Stalk1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2, 0.08, -0.2)
+rotation = Vector3(-0.069813, 0, -0.087266)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Stalk2" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.08, -0.22)
+rotation = Vector3(0, 0, 0.087266)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Stalk3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.02, 0.08, 0.02)
+rotation = Vector3(0.069813, 0, -0.087266)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Stalk4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.22, 0.08, 0.2)
+rotation = Vector3(-0.069813, 0, 0.087266)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Stalk5" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.08, 0.2)
+rotation = Vector3(0, 0, -0.087266)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")

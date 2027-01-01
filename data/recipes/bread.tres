@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://bdeb45rifbint"]
+
+[ext_resource type="Script" uid="uid://rpt5aah7rjgh" path="res://scripts/inventory/item_amount.gd" id="a"]
+[ext_resource type="Resource" path="res://data/items/bread.tres" id="r"]
+[ext_resource type="Script" uid="uid://b0ju2qtplu1ea" path="res://scripts/crafting/recipe_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/items/wheat.tres" id="wheat"]
+
+[sub_resource type="Resource" id="c_wheat"]
+script = ExtResource("a")
+item = ExtResource("wheat")
+amount = 3
+
+[resource]
+script = ExtResource("s")
+id = &"bread"
+result = ExtResource("r")
+ingredients = Array[ExtResource("a")]([SubResource("c_wheat")])
+order = 1

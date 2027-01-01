@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://dk54mi81g5671"]
+
+[ext_resource type="Script" uid="uid://rpt5aah7rjgh" path="res://scripts/inventory/item_amount.gd" id="a"]
+[ext_resource type="Resource" path="res://data/items/hoe.tres" id="r"]
+[ext_resource type="Script" uid="uid://b0ju2qtplu1ea" path="res://scripts/crafting/recipe_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="stone"]
+[ext_resource type="Resource" path="res://data/items/wood.tres" id="wood"]
+
+[sub_resource type="Resource" id="c_wood"]
+script = ExtResource("a")
+item = ExtResource("wood")
+amount = 4
+
+[sub_resource type="Resource" id="c_stone"]
+script = ExtResource("a")
+item = ExtResource("stone")
+amount = 2
+
+[resource]
+script = ExtResource("s")
+id = &"hoe"
+result = ExtResource("r")
+ingredients = Array[ExtResource("a")]([SubResource("c_wood"), SubResource("c_stone")])

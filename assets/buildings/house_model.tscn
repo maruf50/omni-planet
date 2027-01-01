@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/stone.tres" id="1"]
+[ext_resource type="Material" path="res://materials/plaster.tres" id="2"]
+[ext_resource type="Material" path="res://materials/roof.tres" id="3"]
+[ext_resource type="Material" path="res://materials/timber.tres" id="4"]
+[ext_resource type="Material" path="res://materials/window.tres" id="6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(4.1, 1, 3.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(3.7, 1.9, 2.9)
+
+[sub_resource type="PrismMesh" id="PrismMesh_3"]
+size = Vector3(3.7, 1.5, 4.3)
+
+[sub_resource type="PrismMesh" id="PrismMesh_4"]
+size = Vector3(2.9, 1.18, 3.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.2, 1.9, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(3.8, 0.16, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(1.1, 0.16, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.9, 0.8, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.7, 0.6, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.08, 0.8, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.08, 0.6, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.5, 1.3, 0.5)
+
+[node name="HouseModel" type="Node3D"]
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.1, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.8, 0)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("PrismMesh_3")
+material_override = ExtResource("3")
+
+[node name="GableFill" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.63, 0)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("PrismMesh_4")
+material_override = ExtResource("2")
+
+[node name="Post1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.82, 1.1, 1.42)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+
+[node name="Post2" type="MeshInstance3D" parent="."]
+position = Vector3(1.82, 1.1, 1.42)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+
+[node name="Post3" type="MeshInstance3D" parent="."]
+position = Vector3(-1.82, 1.1, -1.42)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+
+[node name="Post4" type="MeshInstance3D" parent="."]
+position = Vector3(1.82, 1.1, -1.42)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.95, 1.46)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("4")
+
+[node name="Step" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6, 0.08, 1.8)
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("1")
+
+[node name="WindowFrontFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0.9, 1.15, 1.46)
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("4")
+
+[node name="WindowFront" type="MeshInstance3D" parent="."]
+position = Vector3(0.9, 1.15, 1.49)
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("6")
+
+[node name="WindowSideFrame" type="MeshInstance3D" parent="."]
+position = Vector3(1.86, 1.15, 0)
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("4")
+
+[node name="WindowSide" type="MeshInstance3D" parent="."]
+position = Vector3(1.89, 1.15, 0)
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("6")
+
+[node name="Chimney" type="MeshInstance3D" parent="."]
+position = Vector3(1.1, 3.1, -0.75)
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("1")

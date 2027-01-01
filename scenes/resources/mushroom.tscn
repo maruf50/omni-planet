@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/resource_node.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/mushroom.tres" id="2"]
+[ext_resource type="PackedScene" path="res://assets/environment/mushroom_model.tscn" id="3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.15
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2"]
+radius = 0.38
+
+[node name="Mushroom" type="StaticBody3D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+item = ExtResource("2")
+amount_per_hit = 1
+hits = 1
+tool = &""
+regrow_hours = 48.0
+display_name = "Mushroom"
+radius = 0.2
+
+[node name="Visual" parent="." instance=ExtResource("3")]
+
+[node name="DepletedVisual" type="Node3D" parent="."]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.15, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="PickArea" type="Area3D" parent="."]
+collision_layer = 24
+collision_mask = 0
+monitoring = false
+
+[node name="Shape1" type="CollisionShape3D" parent="PickArea"]
+position = Vector3(0, 0.15, 0)
+shape = SubResource("SphereShape3D_2")

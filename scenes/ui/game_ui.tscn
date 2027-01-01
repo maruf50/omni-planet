@@ -1,0 +1,371 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/inventory_panel.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/build_menu.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/hotbar.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/craft_menu.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/ui/status_panel.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/screen_fade.gd" id="fade"]
+[ext_resource type="Script" path="res://scripts/ui/storage_panel.gd" id="storage"]
+[ext_resource type="Script" path="res://scripts/ui/book_panel.gd" id="books"]
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="ScreenFade" type="ColorRect" parent="Root"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.08, 0.09, 1)
+script = ExtResource("fade")
+
+[node name="Hints" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = 16.0
+offset_top = -16.0
+offset_bottom = -16.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Root/Hints"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "WASD  Move    Shift  Run
+Left click  Use what you point at
+Right click  Use what is near
+1-8  Select    E  Eat
+C  Craft    B  Build
+I  Inventory    V  First person
+Wheel  Zoom
+F5  Save    F9  Load"
+
+[node name="Prompt" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -96.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+visible = false
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="Root/Prompt"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Notices" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 20.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="InventoryPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_right = -20.0
+offset_top = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+script = ExtResource("3")
+
+[node name="Layout" type="VBoxContainer" parent="Root/InventoryPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/InventoryPanel/Layout"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Inventory"
+
+[node name="Slots" type="GridContainer" parent="Root/InventoryPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 8
+
+[node name="BuildMenu" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -96.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+visible = false
+script = ExtResource("4")
+
+[node name="Layout" type="VBoxContainer" parent="Root/BuildMenu"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/BuildMenu/Layout"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Build"
+
+[node name="Buildings" type="HBoxContainer" parent="Root/BuildMenu/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CraftMenu" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_top = -96.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+visible = false
+script = ExtResource("6")
+
+[node name="Layout" type="VBoxContainer" parent="Root/CraftMenu"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/CraftMenu/Layout"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Craft"
+
+[node name="Recipes" type="HBoxContainer" parent="Root/CraftMenu/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Hotbar" type="HBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+script = ExtResource("5")
+
+[node name="Status" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="Rows" type="GridContainer" parent="Root/Status"]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+
+[node name="HealthLabel" type="Label" parent="Root/Status/Rows"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Health"
+
+[node name="Health" type="ProgressBar" parent="Root/Status/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"HealthBar"
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="Root/Status/Rows"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Stamina"
+
+[node name="Stamina" type="ProgressBar" parent="Root/Status/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"StaminaBar"
+value = 100.0
+show_percentage = false
+
+[node name="HungerLabel" type="Label" parent="Root/Status/Rows"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Hunger"
+
+[node name="Hunger" type="ProgressBar" parent="Root/Status/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"HungerBar"
+value = 100.0
+show_percentage = false
+
+[node name="ClockPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+
+[node name="Clock" type="Label" parent="Root/ClockPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Day 1"
+
+[node name="Crosshair" type="Panel" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+theme_type_variation = &"CrosshairPanel"
+
+[node name="StoragePanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_right = 40.0
+offset_top = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("storage")
+
+[node name="Layout" type="VBoxContainer" parent="Root/StoragePanel"]
+layout_mode = 2
+
+[node name="StorageTitle" type="Label" parent="Root/StoragePanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Chest"
+
+[node name="StoredSlots" type="GridContainer" parent="Root/StoragePanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 8
+
+[node name="CarriedTitle" type="Label" parent="Root/StoragePanel/Layout"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Inventory"
+
+[node name="CarriedSlots" type="GridContainer" parent="Root/StoragePanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 8
+
+[node name="Help" type="Label" parent="Root/StoragePanel/Layout"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Click a stack to move it. Right click or Esc to close."
+
+[node name="BookPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("books")
+
+[node name="Layout" type="HBoxContainer" parent="Root/BookPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BookList" type="VBoxContainer" parent="Root/BookPanel/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="Page" type="VBoxContainer" parent="Root/BookPanel/Layout"]
+layout_mode = 2
+
+[node name="BookTitle" type="Label" parent="Root/BookPanel/Layout/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Book"
+
+[node name="BookText" type="Label" parent="Root/BookPanel/Layout/Page"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 320)
+layout_mode = 2
+theme_type_variation = &"BookLabel"
+text = ""
+autowrap_mode = 3
+
+[node name="Help" type="Label" parent="Root/BookPanel/Layout/Page"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "Right click or Esc to close."

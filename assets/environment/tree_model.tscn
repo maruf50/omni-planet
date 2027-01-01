@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/trunk.tres" id="1"]
+[ext_resource type="Material" path="res://materials/foliage.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.24
+bottom_radius = 0.34
+height = 1.9
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+top_radius = 0.33
+bottom_radius = 0.5
+height = 0.35
+radial_segments = 7
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 1.25
+height = 2.5
+radial_segments = 12
+rings = 7
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.85
+height = 1.7
+radial_segments = 11
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+radius = 0.8
+height = 1.6
+radial_segments = 11
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+radius = 0.75
+height = 1.5
+radial_segments = 10
+rings = 6
+
+[node name="TreeModel" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0)
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+
+[node name="Roots" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("1")
+
+[node name="CanopyMain" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.55, 0)
+scale = Vector3(1, 0.82, 1)
+mesh = SubResource("SphereMesh_3")
+material_override = ExtResource("2")
+
+[node name="CanopyLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 2.3, 0.45)
+scale = Vector3(1, 0.8, 1)
+mesh = SubResource("SphereMesh_4")
+material_override = ExtResource("2")
+
+[node name="CanopyRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 2.35, -0.5)
+scale = Vector3(1, 0.85, 1)
+mesh = SubResource("SphereMesh_5")
+material_override = ExtResource("2")
+
+[node name="CanopyTop" type="MeshInstance3D" parent="."]
+position = Vector3(0.15, 3.2, 0.1)
+scale = Vector3(1, 0.8, 1)
+mesh = SubResource("SphereMesh_6")
+material_override = ExtResource("2")

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/timber.tres" id="1"]
+[ext_resource type="Material" path="res://materials/linen.tres" id="2"]
+[ext_resource type="Material" path="res://materials/blanket.tres" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(1.2, 0.28, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(1.2, 0.95, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.2, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.08, 0.16, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(1.14, 0.14, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(1.15, 0.15, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.7, 0.14, 0.36)
+
+[node name="BedModel" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+
+[node name="Headboard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.48, -1)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("1")
+
+[node name="Footboard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.25, 1.02)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+
+[node name="Mattress" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+
+[node name="Blanket" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.43, 0.36)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("3")
+
+[node name="Fold" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.435, -0.28)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("2")
+
+[node name="Pillow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.53, -0.72)
+rotation = Vector3(0.13963, 0, 0)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("2")

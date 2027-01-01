@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/book_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "After Dark"
+text = "The slimes come out at eight in the evening and are gone by six.
+
+There are never many, but they follow anyone they find in the open. Stand your ground and keep swinging, or step inside and shut the door.
+
+The gel they leave behind is worth keeping."
+order = 3

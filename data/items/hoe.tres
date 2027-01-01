@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hoe"
+display_name = "Hoe"
+description = "Select it, then click the ground to till soil."
+category = 3
+stack_limit = 1
+base_value = 10
+tool = &"hoe"
+placeholder_color = Color(0.549, 0.3725, 0.2902, 1)

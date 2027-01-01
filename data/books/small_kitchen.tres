@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/book_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Small Kitchen"
+text = "Bread: three bundles of wheat. Nothing fills you up better.
+
+Carrots: no cooking required.
+
+Mushrooms: a fine snack on a long walk. They grow back after two days.
+
+Healing salve: two lumps of slime gel and one mushroom. Smells awful. Works wonders."
+order = 2

@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/timber.tres" id="1"]
+[ext_resource type="Material" path="res://materials/log.tres" id="2"]
+[ext_resource type="Material" path="res://materials/rug.tres" id="3"]
+[ext_resource type="Material" path="res://materials/meadow_lavender.tres" id="4"]
+[ext_resource type="Material" path="res://materials/rug_trim.tres" id="5"]
+[ext_resource type="Material" path="res://materials/book_green.tres" id="6"]
+[ext_resource type="Material" path="res://materials/blanket.tres" id="7"]
+[ext_resource type="Material" path="res://materials/roof.tres" id="8"]
+[ext_resource type="Material" path="res://materials/foliage_light.tres" id="9"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(1.3, 1.8, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.07, 1.84, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.3, 0.06, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.09, 0.4, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.1, 0.43, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.06, 0.37, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.11, 0.39, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.11, 0.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.08, 0.33, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.09, 0.38, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.06, 0.33, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.07, 0.43, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.1, 0.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.09, 0.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.06, 0.42, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.07, 0.33, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.11, 0.42, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.09, 0.39, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.09, 0.44, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(0.1, 0.34, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(0.08, 0.32, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(0.07, 0.31, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(0.08, 0.38, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(0.06, 0.39, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.08, 0.34, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(0.1, 0.37, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(0.08, 0.37, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(0.1, 0.31, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(0.11, 0.3, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.1, 0.42, 0.24)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_31"]
+top_radius = 0.1
+bottom_radius = 0.07
+height = 0.15
+radial_segments = 7
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_32"]
+radius = 0.14
+height = 0.28
+radial_segments = 7
+rings = 4
+
+[node name="BookshelfModel" type="Node3D"]
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, -0.16)
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+
+[node name="Side1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.92, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("1")
+
+[node name="Side2" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.92, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("1")
+
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.64, 0)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+
+[node name="Shelf3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.23, 0)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+
+[node name="Shelf4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.82, 0)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+
+[node name="Book1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.51443, 0.28193, 0.02)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+
+[node name="Book2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.40698, 0.29597, 0.02)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+
+[node name="Book3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2966, 0.29456, 0.02)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("5")
+
+[node name="Book4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.20538, 0.26259, 0.02)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("6")
+
+[node name="Book5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.10907, 0.27543, 0.02)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("7")
+
+[node name="Book6" type="MeshInstance3D" parent="."]
+position = Vector3(0.0090403, 0.23792, 0.02)
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("8")
+
+[node name="Book7" type="MeshInstance3D" parent="."]
+position = Vector3(0.11529, 0.24726, 0.02)
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("3")
+
+[node name="Book8" type="MeshInstance3D" parent="."]
+position = Vector3(0.21261, 0.27018, 0.02)
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("4")
+
+[node name="Book9" type="MeshInstance3D" parent="."]
+position = Vector3(0.29853, 0.24517, 0.02)
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("5")
+
+[node name="Book10" type="MeshInstance3D" parent="."]
+position = Vector3(0.37785, 0.29414, 0.02)
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("6")
+
+[node name="Book11" type="MeshInstance3D" parent="."]
+position = Vector3(0.47598, 0.24117, 0.02)
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("7")
+
+[node name="Book12" type="MeshInstance3D" parent="."]
+position = Vector3(-0.51007, 0.82971, 0.02)
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("7")
+
+[node name="Book13" type="MeshInstance3D" parent="."]
+position = Vector3(-0.40271, 0.82887, 0.02)
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("8")
+
+[node name="Book14" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31523, 0.881, 0.02)
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("3")
+
+[node name="Book15" type="MeshInstance3D" parent="."]
+position = Vector3(-0.23794, 0.83508, 0.02)
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("4")
+
+[node name="Book16" type="MeshInstance3D" parent="."]
+position = Vector3(-0.13615, 0.88107, 0.02)
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("5")
+
+[node name="Book17" type="MeshInstance3D" parent="."]
+position = Vector3(-0.032355, 0.8873, 0.02)
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("6")
+
+[node name="Book18" type="MeshInstance3D" parent="."]
+position = Vector3(0.060358, 0.86745, 0.02)
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("7")
+
+[node name="Book19" type="MeshInstance3D" parent="."]
+position = Vector3(0.15096, 0.88587, 0.02)
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("8")
+
+[node name="Book20" type="MeshInstance3D" parent="."]
+position = Vector3(0.24534, 0.88766, 0.02)
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("3")
+
+[node name="Book21" type="MeshInstance3D" parent="."]
+position = Vector3(-0.50766, 1.4309, 0.02)
+mesh = SubResource("BoxMesh_20")
+material_override = ExtResource("3")
+
+[node name="Book22" type="MeshInstance3D" parent="."]
+position = Vector3(-0.40428, 1.4216, 0.02)
+mesh = SubResource("BoxMesh_21")
+material_override = ExtResource("4")
+
+[node name="Book23" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31961, 1.4146, 0.02)
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("5")
+
+[node name="Book24" type="MeshInstance3D" parent="."]
+position = Vector3(-0.23643, 1.4522, 0.02)
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("6")
+
+[node name="Book25" type="MeshInstance3D" parent="."]
+position = Vector3(-0.15682, 1.4575, 0.02)
+mesh = SubResource("BoxMesh_24")
+material_override = ExtResource("7")
+
+[node name="Book26" type="MeshInstance3D" parent="."]
+position = Vector3(-0.076284, 1.4317, 0.02)
+mesh = SubResource("BoxMesh_25")
+material_override = ExtResource("8")
+
+[node name="Book27" type="MeshInstance3D" parent="."]
+position = Vector3(0.024627, 1.4437, 0.02)
+mesh = SubResource("BoxMesh_26")
+material_override = ExtResource("3")
+
+[node name="Book28" type="MeshInstance3D" parent="."]
+position = Vector3(0.12498, 1.4437, 0.02)
+mesh = SubResource("BoxMesh_27")
+material_override = ExtResource("4")
+
+[node name="Book29" type="MeshInstance3D" parent="."]
+position = Vector3(0.2225, 1.414, 0.02)
+mesh = SubResource("BoxMesh_28")
+material_override = ExtResource("5")
+
+[node name="Book30" type="MeshInstance3D" parent="."]
+position = Vector3(0.33649, 1.4116, 0.02)
+mesh = SubResource("BoxMesh_29")
+material_override = ExtResource("6")
+
+[node name="Book31" type="MeshInstance3D" parent="."]
+position = Vector3(0.45161, 1.4691, 0.02)
+mesh = SubResource("BoxMesh_30")
+material_override = ExtResource("7")
+
+[node name="Pot" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.745, 0.02)
+mesh = SubResource("CylinderMesh_31")
+material_override = ExtResource("8")
+
+[node name="Plant" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.94, 0.02)
+mesh = SubResource("SphereMesh_32")
+material_override = ExtResource("9")

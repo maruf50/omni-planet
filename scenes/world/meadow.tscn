@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/meadow.gd" id="1"]
+[ext_resource type="Material" path="res://materials/meadow_pink.tres" id="2"]
+[ext_resource type="Material" path="res://materials/meadow_lavender.tres" id="3"]
+[ext_resource type="Material" path="res://materials/meadow_cream.tres" id="4"]
+[ext_resource type="Material" path="res://materials/meadow_blue.tres" id="5"]
+[ext_resource type="Material" path="res://materials/meadow_stem.tres" id="6"]
+[ext_resource type="Material" path="res://materials/meadow_centre.tres" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/world/butterfly.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/world/fireflies.gd" id="9"]
+[ext_resource type="Material" path="res://materials/firefly.tres" id="10"]
+
+[node name="Meadow" type="Node3D"]
+script = ExtResource("1")
+petal_materials = Array[Material]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
+stem_material = ExtResource("6")
+centre_material = ExtResource("7")
+
+[node name="Butterfly" parent="." instance=ExtResource("8")]
+position = Vector3(0, 1.1, 0)
+
+[node name="Fireflies" type="Node3D" parent="."]
+script = ExtResource("9")
+material = ExtResource("10")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slime_gel"
+display_name = "Slime Gel"
+description = "Sticky, but soothing."
+category = 6
+base_value = 4
+placeholder_color = Color(0.5255, 0.7412, 0.9176, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://66ocufmatxrr"]
+
+[ext_resource type="Shader" uid="uid://ceikvy6egrjuw" path="res://shaders/toon.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/lit_color = Color(0.7216, 0.7804, 0.4627, 1)
+shader_parameter/shadow_color = Color(0.3725, 0.5412, 0.4039, 1)
+shader_parameter/faceted = false
+shader_parameter/contrast = 0.5
+shader_parameter/fade = 0.0
+shader_parameter/fade_dot_size = 1
+shader_parameter/sway = 0.0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/book_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Lantern on the Hill"
+text = "A traveller once built a house so small that only the bed fitted inside.
+
+Each evening they hung a lantern by the door, in case anyone was lost. Nobody came for a whole year.
+
+Then one wet night there was a knock, and another, and by morning there were nine people, a goat, and not one dry blanket.
+
+They built a second house the next day."
+order = 4

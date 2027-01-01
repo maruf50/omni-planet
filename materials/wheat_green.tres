@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/lit_color = Color(0.6627, 0.7686, 0.3882, 1)
+shader_parameter/shadow_color = Color(0.4627, 0.5843, 0.3255, 1)
+shader_parameter/faceted = false
+shader_parameter/contrast = 0.0

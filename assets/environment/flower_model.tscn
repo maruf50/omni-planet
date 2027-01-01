@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/petal.tres" id="1"]
+[ext_resource type="Material" path="res://materials/pollen.tres" id="2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.07
+height = 0.14
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.055
+height = 0.11
+radial_segments = 6
+rings = 3
+
+[node name="FlowerModel" type="Node3D"]
+
+[node name="Petal1" type="MeshInstance3D" parent="."]
+position = Vector3(0.09, 0.1, 0)
+scale = Vector3(1, 0.35, 1)
+mesh = SubResource("SphereMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Petal2" type="MeshInstance3D" parent="."]
+position = Vector3(0.027812, 0.1, 0.085595)
+scale = Vector3(1, 0.35, 1)
+mesh = SubResource("SphereMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Petal3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.072812, 0.1, 0.052901)
+scale = Vector3(1, 0.35, 1)
+mesh = SubResource("SphereMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Petal4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.072812, 0.1, -0.052901)
+scale = Vector3(1, 0.35, 1)
+mesh = SubResource("SphereMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Petal5" type="MeshInstance3D" parent="."]
+position = Vector3(0.027812, 0.1, -0.085595)
+scale = Vector3(1, 0.35, 1)
+mesh = SubResource("SphereMesh_1")
+material_override = ExtResource("1")
+cast_shadow = 0
+
+[node name="Centre" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 0)
+scale = Vector3(1, 0.7, 1)
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+cast_shadow = 0

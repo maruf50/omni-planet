@@ -1,0 +1,165 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Omni Planet"
+run/main_scene="res://scenes/world/world.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+EventBus="*res://scripts/core/event_bus.gd"
+WorldClock="*res://scripts/core/world_clock.gd"
+GameData="*res://scripts/core/game_data.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+move_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":87)]
+}
+move_down={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":83)]
+}
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":65)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":68)]
+}
+interact={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":1)]
+}
+cancel={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":2), Object(InputEventKey,"device":-1,"physical_keycode":4194305)]
+}
+rotate_building={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":82)]
+}
+snap_building={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194326)]
+}
+sprint={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194325)]
+}
+eat={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":69)]
+}
+toggle_craft_menu={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":67)]
+}
+slot_1={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":49)]
+}
+slot_2={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":50)]
+}
+slot_3={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":51)]
+}
+slot_4={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":52)]
+}
+slot_5={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":53)]
+}
+slot_6={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":54)]
+}
+slot_7={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":55)]
+}
+slot_8={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":56)]
+}
+toggle_view={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":86)]
+}
+auto_interact={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":2)]
+}
+move_building={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":77)]
+}
+toggle_build_menu={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":66)]
+}
+toggle_inventory={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":73)]
+}
+zoom_in={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":4)]
+}
+zoom_out={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":5)]
+}
+quick_save={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194336)]
+}
+quick_load={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194340)]
+}
+
+[layer_names]
+
+3d_physics/layer_1="Terrain"
+3d_physics/layer_2="Obstacles"
+3d_physics/layer_3="Player"
+3d_physics/layer_4="Interactable"
+3d_physics/layer_5="Occluder"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+anti_aliasing/quality/msaa_3d=0

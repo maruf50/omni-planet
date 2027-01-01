@@ -1,0 +1,578 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/interior.gd" id="1"]
+[ext_resource type="Material" path="res://materials/floor_dark.tres" id="2"]
+[ext_resource type="Material" path="res://materials/floor.tres" id="3"]
+[ext_resource type="Material" path="res://materials/wall_inside.tres" id="4"]
+[ext_resource type="Material" path="res://materials/timber.tres" id="5"]
+[ext_resource type="Material" path="res://materials/window_inside.tres" id="6"]
+[ext_resource type="Material" path="res://materials/rug_trim.tres" id="7"]
+[ext_resource type="Material" path="res://materials/rug.tres" id="8"]
+[ext_resource type="Script" path="res://scripts/interiors/bed.gd" id="9"]
+[ext_resource type="PackedScene" path="res://assets/furniture/bed_model.tscn" id="10"]
+[ext_resource type="Script" path="res://scripts/interiors/bookshelf.gd" id="11"]
+[ext_resource type="PackedScene" path="res://assets/furniture/bookshelf_model.tscn" id="12"]
+[ext_resource type="Script" path="res://scripts/interiors/storage_chest.gd" id="13"]
+[ext_resource type="PackedScene" path="res://assets/furniture/chest_model.tscn" id="14"]
+[ext_resource type="Script" path="res://scripts/interiors/seat.gd" id="15"]
+[ext_resource type="PackedScene" path="res://assets/furniture/chair_model.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://assets/furniture/table_model.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://assets/furniture/plant_model.tscn" id="18"]
+[ext_resource type="Script" path="res://scripts/interiors/doorway.gd" id="19"]
+[ext_resource type="Material" path="res://materials/book_green.tres" id="20"]
+[ext_resource type="Material" path="res://materials/log.tres" id="21"]
+[ext_resource type="Material" path="res://materials/pollen.tres" id="22"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(7, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(7, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.5, 3, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(6, 0.2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(6.4, 2.4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.2, 2.4, 5.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(6, 0.16, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.05, 0.16, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(6.4, 0.16, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.26, 0.16, 5.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.2, 2.4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(6.3, 0.3, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.14, 0.3, 5.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(1, 0.9, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.82, 0.72, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.05, 0.74, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.08, 0.9, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.1, 0.72, 1.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.12, 0.74, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(2.5, 0.02, 1.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(2.2, 0.03, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(6.4, 0.1, 5.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(6, 0.18, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
+size = Vector3(1.2, 0.55, 2.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
+size = Vector3(1.26, 0.61, 2.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(1.38, 1.84, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27"]
+size = Vector3(1.44, 1.9, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(0.95, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(1.01, 0.66, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31"]
+size = Vector3(0.56, 0.56, 0.56)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_32"]
+size = Vector3(0.85, 0.74, 1.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_33"]
+size = Vector3(0.4, 0.6, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+size = Vector3(1.1, 0.04, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(1.1, 2, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(0.9, 1.86, 0.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_37"]
+radius = 0.05
+height = 0.1
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_38"]
+size = Vector3(1.15, 0.12, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_39"]
+size = Vector3(1.1, 2, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40"]
+size = Vector3(0.5, 0.8, 0.2)
+
+[node name="HouseInterior" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Room" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape3D" parent="Room"]
+position = Vector3(0, -0.25, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Back" type="CollisionShape3D" parent="Room"]
+position = Vector3(0, 1.5, -2.75)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Front" type="CollisionShape3D" parent="Room"]
+position = Vector3(0, 1.5, 2.75)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Left" type="CollisionShape3D" parent="Room"]
+position = Vector3(-3.25, 1.5, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Right" type="CollisionShape3D" parent="Room"]
+position = Vector3(3.25, 1.5, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Shell" type="Node3D" parent="."]
+
+[node name="Plank1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, -2.25)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Plank2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, -1.75)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Plank3" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, -1.25)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Plank4" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, -0.75)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Plank5" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, -0.25)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Plank6" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, 0.25)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Plank7" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, 0.75)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Plank8" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, 1.25)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Plank9" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, 1.75)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Plank10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, 2.25)
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="BackWall" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 1.2, -2.6)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="LeftWall" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.1, 1.2, 0.1)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="BackSkirting" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 0.08, -2.48)
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="LeftSkirting" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.98, 0.08, 0)
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="BackBeam" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 2.4, -2.6)
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="LeftBeam" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.1, 2.4, 0.1)
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="PostCorner" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3, 1.2, -2.5)
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="PostRight" type="MeshInstance3D" parent="Shell"]
+position = Vector3(3.05, 1.2, -2.5)
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="PostFront" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3, 1.2, 2.55)
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="FrontSill" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.05, -0.06, 2.57)
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="RightSill" type="MeshInstance3D" parent="Shell"]
+position = Vector3(3.07, -0.06, 0)
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="WindowBackFrame" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.15, 1.5, -2.48)
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="WindowBack" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.15, 1.5, -2.475)
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("6")
+cast_shadow = 0
+
+[node name="WindowBackBar" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.15, 1.5, -2.47)
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="WindowLeftFrame" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.98, 1.5, 1.1)
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="WindowLeft" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.975, 1.5, 1.1)
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("6")
+cast_shadow = 0
+
+[node name="WindowLeftBar" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.97, 1.5, 1.1)
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="RugTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.5, 0.01, 0.4)
+mesh = SubResource("BoxMesh_20")
+material_override = ExtResource("7")
+cast_shadow = 0
+
+[node name="Rug" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.5, 0.015, 0.4)
+mesh = SubResource("BoxMesh_21")
+material_override = ExtResource("8")
+cast_shadow = 0
+
+[node name="NearWalls" type="Node3D" parent="." groups=["cutaway"]]
+
+[node name="FrontWall" type="MeshInstance3D" parent="NearWalls"]
+position = Vector3(0, 1.2, 2.6)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="RightWall" type="MeshInstance3D" parent="NearWalls"]
+position = Vector3(3.1, 1.2, 0)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="Ceiling" type="MeshInstance3D" parent="NearWalls"]
+position = Vector3(0, 2.53, 0)
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="CeilingBeam1" type="MeshInstance3D" parent="NearWalls"]
+position = Vector3(0, 2.4, -1.25)
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="CeilingBeam2" type="MeshInstance3D" parent="NearWalls"]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="CeilingBeam3" type="MeshInstance3D" parent="NearWalls"]
+position = Vector3(0, 2.4, 1.25)
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Bed" type="StaticBody3D" parent="."]
+position = Vector3(-2.3, 0, -1.4)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("9")
+action = "Sleep until morning"
+display_name = "Bed"
+radius = 0.9
+
+[node name="Visual" parent="Bed" instance=ExtResource("10")]
+
+[node name="Shape" type="CollisionShape3D" parent="Bed"]
+position = Vector3(0, 0.275, 0)
+shape = SubResource("BoxShape3D_24")
+
+[node name="PickArea" type="Area3D" parent="Bed"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Bed/PickArea"]
+position = Vector3(0, 0.275, 0)
+shape = SubResource("BoxShape3D_25")
+
+[node name="Rest" type="Marker3D" parent="Bed"]
+position = Vector3(0, 0.66, 0.72)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Bookshelf" type="StaticBody3D" parent="."]
+position = Vector3(0.3, 0, -2.27)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("11")
+action = "Read a book"
+display_name = "Bookshelf"
+radius = 0.6
+
+[node name="Visual" parent="Bookshelf" instance=ExtResource("12")]
+
+[node name="Shape" type="CollisionShape3D" parent="Bookshelf"]
+position = Vector3(0, 0.92, 0)
+shape = SubResource("BoxShape3D_26")
+
+[node name="PickArea" type="Area3D" parent="Bookshelf"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Bookshelf/PickArea"]
+position = Vector3(0, 0.92, 0)
+shape = SubResource("BoxShape3D_27")
+
+[node name="Chest" type="StaticBody3D" parent="."]
+position = Vector3(2.1, 0, -2.12)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("13")
+action = "Open the chest"
+display_name = "Chest"
+radius = 0.5
+
+[node name="Visual" parent="Chest" instance=ExtResource("14")]
+
+[node name="Shape" type="CollisionShape3D" parent="Chest"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("BoxShape3D_28")
+
+[node name="PickArea" type="Area3D" parent="Chest"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Chest/PickArea"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("BoxShape3D_29")
+
+[node name="Chair" type="StaticBody3D" parent="."]
+position = Vector3(-1.72, 0, 1.1)
+rotation = Vector3(0, 1.5708, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("15")
+action = "Sit down"
+display_name = "Chair"
+radius = 0.35
+
+[node name="Visual" parent="Chair" instance=ExtResource("16")]
+
+[node name="Shape" type="CollisionShape3D" parent="Chair"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("BoxShape3D_30")
+
+[node name="PickArea" type="Area3D" parent="Chair"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Chair/PickArea"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("BoxShape3D_31")
+
+[node name="Rest" type="Marker3D" parent="Chair"]
+position = Vector3(0, 0.14, 0.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Table" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 0, 1.1)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Visual" parent="Table" instance=ExtResource("17")]
+
+[node name="Shape" type="CollisionShape3D" parent="Table"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("BoxShape3D_32")
+
+[node name="Plant" type="StaticBody3D" parent="."]
+position = Vector3(2.6, 0, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Visual" parent="Plant" instance=ExtResource("18")]
+
+[node name="Shape" type="CollisionShape3D" parent="Plant"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("BoxShape3D_33")
+
+[node name="Door" type="StaticBody3D" parent="."]
+position = Vector3(0.5, 0, 2.5)
+rotation = Vector3(0, 3.1416, 0)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("19")
+leads_outside = true
+action = "Go outside"
+display_name = "Door"
+radius = 0.5
+
+[node name="Visual" type="Node3D" parent="Door"]
+
+[node name="Mat" type="MeshInstance3D" parent="Door/Visual"]
+position = Vector3(0, 0.02, 0.36)
+mesh = SubResource("BoxMesh_34")
+material_override = ExtResource("20")
+cast_shadow = 0
+
+[node name="Panel" type="Node3D" parent="Door/Visual" groups=["cutaway"]]
+
+[node name="Frame" type="MeshInstance3D" parent="Door/Visual/Panel"]
+position = Vector3(0, 1, 0.02)
+mesh = SubResource("BoxMesh_35")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Leaf" type="MeshInstance3D" parent="Door/Visual/Panel"]
+position = Vector3(0, 0.95, 0.03)
+mesh = SubResource("BoxMesh_36")
+material_override = ExtResource("21")
+cast_shadow = 0
+
+[node name="Knob" type="MeshInstance3D" parent="Door/Visual/Panel"]
+position = Vector3(0.32, 0.95, 0.1)
+mesh = SubResource("SphereMesh_37")
+material_override = ExtResource("22")
+cast_shadow = 0
+
+[node name="PickArea" type="Area3D" parent="Door"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="MatShape" type="CollisionShape3D" parent="Door/PickArea"]
+position = Vector3(0, 0.05, 0.36)
+shape = SubResource("BoxShape3D_38")
+
+[node name="DoorShape" type="CollisionShape3D" parent="Door/PickArea" groups=["cutaway"]]
+position = Vector3(0, 1, 0.05)
+shape = SubResource("BoxShape3D_39")
+
+[node name="Threshold" type="Area3D" parent="Door"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Door/Threshold"]
+position = Vector3(0, 0.5, 0.1)
+shape = SubResource("BoxShape3D_40")
+
+[node name="Entrance" type="Marker3D" parent="."]
+position = Vector3(0.5, 0, 1.5)

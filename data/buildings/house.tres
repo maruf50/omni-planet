@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://b4ouuxhvlahfx"]
+
+[ext_resource type="Script" uid="uid://dsi3odh2da5m6" path="res://scripts/building/building_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://rpt5aah7rjgh" path="res://scripts/inventory/item_amount.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/wood.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="4"]
+[ext_resource type="PackedScene" uid="uid://p33b3ifohth2" path="res://scenes/buildings/house.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/house_interior.tscn" id="inside"]
+
+[sub_resource type="Resource" id="wood_cost"]
+script = ExtResource("2")
+item = ExtResource("3")
+amount = 10
+
+[sub_resource type="Resource" id="stone_cost"]
+script = ExtResource("2")
+item = ExtResource("4")
+amount = 6
+
+[resource]
+script = ExtResource("1")
+id = &"house"
+display_name = "Small House"
+description = "A cosy first home."
+scene = ExtResource("5")
+interior = ExtResource("inside")
+costs = Array[ExtResource("2")]([SubResource("wood_cost"), SubResource("stone_cost")])
+footprint = Vector3(4.2, 3, 3.4)

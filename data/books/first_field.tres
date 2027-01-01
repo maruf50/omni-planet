@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/book_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Your First Field"
+text = "Wild carrots and wheat carry seeds. Pick a few before you do anything else.
+
+Make a hoe from wood and stone, turn a strip of grass into soil, and press your seeds in.
+
+Carrots are ready in a little over half a day. Wheat wants most of a full one.
+
+Keep a few seeds back from every harvest, and the field will look after itself."
+order = 1

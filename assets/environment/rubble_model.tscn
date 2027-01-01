@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/rock.tres" id="1"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.22
+height = 0.44
+radial_segments = 5
+rings = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.15
+height = 0.3
+radial_segments = 5
+rings = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.17
+height = 0.34
+radial_segments = 5
+rings = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.13
+height = 0.26
+radial_segments = 5
+rings = 2
+
+[node name="RubbleModel" type="Node3D"]
+
+[node name="Chip1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.088, 0)
+rotation = Vector3(0, 0, 0.17453)
+mesh = SubResource("SphereMesh_1")
+material_override = ExtResource("1")
+
+[node name="Chip2" type="MeshInstance3D" parent="."]
+position = Vector3(0.4, 0.06, 0.2)
+rotation = Vector3(0, 0.69813, 0.17453)
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("1")
+
+[node name="Chip3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.35, 0.068, 0.25)
+rotation = Vector3(0, 1.3963, 0.17453)
+mesh = SubResource("SphereMesh_3")
+material_override = ExtResource("1")
+
+[node name="Chip4" type="MeshInstance3D" parent="."]
+position = Vector3(0.1, 0.052, -0.4)
+rotation = Vector3(0, 2.0944, 0.17453)
+mesh = SubResource("SphereMesh_4")
+material_override = ExtResource("1")

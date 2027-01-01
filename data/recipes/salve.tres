@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/crafting/recipe_data.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/inventory/item_amount.gd" id="a"]
+[ext_resource type="Resource" path="res://data/items/salve.tres" id="r"]
+[ext_resource type="Resource" path="res://data/items/slime_gel.tres" id="slime_gel"]
+[ext_resource type="Resource" path="res://data/items/mushroom.tres" id="mushroom"]
+
+[sub_resource type="Resource" id="c_slime_gel"]
+script = ExtResource("a")
+item = ExtResource("slime_gel")
+amount = 2
+
+[sub_resource type="Resource" id="c_mushroom"]
+script = ExtResource("a")
+item = ExtResource("mushroom")
+amount = 1
+
+[resource]
+script = ExtResource("s")
+id = &"salve"
+result = ExtResource("r")
+order = 2
+ingredients = Array[ExtResource("a")]([SubResource("c_slime_gel"), SubResource("c_mushroom")])
